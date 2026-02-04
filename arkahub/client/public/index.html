@@ -4,19 +4,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>⚡ EnergyGrid Dashboard</title>
+  <title>Arkahub | EnergyGrid Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #0f0f23;
-      --bg-secondary: #1a1a35;
-      --bg-card: #252545;
-      --accent: #00d4aa;
-      --accent-glow: rgba(0, 212, 170, 0.3);
+      /* Arkahub Brand Colors */
+      --bg-primary: #1a2744;
+      --bg-secondary: #243352;
+      --bg-card: #2d3f5f;
+      --accent: #f47920;
+      --accent-hover: #ff8c3a;
+      --accent-glow: rgba(244, 121, 32, 0.25);
       --text-primary: #ffffff;
-      --text-secondary: #a0a0c0;
-      --online: #00ff88;
-      --offline: #ff5566;
-      --border: rgba(255, 255, 255, 0.1);
+      --text-secondary: #9aa8c7;
+      --text-muted: #6b7a99;
+      --online: #22c55e;
+      --offline: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+      --grid-color: rgba(244, 121, 32, 0.08);
     }
 
     * {
@@ -26,65 +31,115 @@
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-primary);
       color: var(--text-primary);
       min-height: 100vh;
-      padding: 2rem;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 60px 60px;
     }
 
     .container {
       max-width: 1400px;
       margin: 0 auto;
+      padding: 2rem;
     }
 
+    /* Header */
     header {
-      text-align: center;
-      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), #00a8ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.5rem;
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
     }
 
-    .subtitle {
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .brand-tagline {
+      font-size: 0.85rem;
       color: var(--text-secondary);
-      font-size: 1.1rem;
+      font-style: italic;
     }
 
+    .header-title {
+      text-align: right;
+    }
+
+    .header-title h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* API Config */
     .api-config {
       background: var(--bg-secondary);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
       display: flex;
       gap: 1rem;
       align-items: center;
       flex-wrap: wrap;
+      border: 1px solid var(--border);
     }
 
     .api-config label {
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 500;
     }
 
     .api-config input {
       flex: 1;
       min-width: 300px;
-      padding: 0.75rem 1rem;
+      padding: 0.625rem 1rem;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--bg-card);
       color: var(--text-primary);
-      font-size: 0.9rem;
+      font-size: 0.875rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
     }
 
+    .api-config input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Buttons */
     .controls {
       display: flex;
       gap: 1rem;
@@ -93,24 +148,26 @@
     }
 
     button {
-      padding: 1rem 2rem;
+      padding: 0.875rem 1.75rem;
       border: none;
-      border-radius: 12px;
-      font-size: 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #00a8ff);
+      background: var(--accent);
       color: #000;
-      box-shadow: 0 4px 20px var(--accent-glow);
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 30px var(--accent-glow);
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px var(--accent-glow);
     }
 
     .btn-primary:disabled {
@@ -127,35 +184,76 @@
 
     .btn-secondary:hover {
       background: var(--bg-secondary);
+      border-color: var(--accent);
     }
 
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    /* Stats Grid */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
       margin-bottom: 2rem;
     }
 
+    @media (max-width: 1200px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .stat-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 1.5rem;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 1.25rem;
       border: 1px solid var(--border);
-      transition: transform 0.3s ease;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
     }
 
     .stat-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
     .stat-label {
       color: var(--text-secondary);
-      font-size: 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       margin-bottom: 0.5rem;
     }
 
     .stat-value {
-      font-size: 2rem;
+      font-size: 1.75rem;
       font-weight: 700;
     }
 
@@ -171,12 +269,13 @@
       color: var(--accent);
     }
 
+    /* Progress */
     .progress-container {
       background: var(--bg-secondary);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--accent);
       display: none;
     }
 
@@ -184,26 +283,33 @@
       display: block;
     }
 
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+
     .progress-bar {
-      height: 12px;
+      height: 8px;
       background: var(--bg-card);
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
-      margin-top: 1rem;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), #00a8ff);
-      border-radius: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      border-radius: 4px;
       transition: width 0.3s ease;
       width: 0%;
     }
 
+    /* Devices Section */
     .devices-section {
       background: var(--bg-secondary);
       border-radius: 16px;
-      padding: 2rem;
+      padding: 1.5rem;
       border: 1px solid var(--border);
     }
 
@@ -211,12 +317,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 1.5rem;
+      font-size: 1.1rem;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
     }
 
     .filter-buttons {
@@ -226,79 +345,87 @@
 
     .filter-btn {
       padding: 0.5rem 1rem;
-      border-radius: 8px;
-      font-size: 0.875rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border);
     }
 
     .filter-btn.active {
       background: var(--accent);
       color: #000;
+      font-weight: 600;
     }
 
     .devices-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 1rem;
-      max-height: 500px;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      max-height: 450px;
       overflow-y: auto;
       padding-right: 0.5rem;
     }
 
     .devices-grid::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
 
     .devices-grid::-webkit-scrollbar-track {
       background: var(--bg-card);
-      border-radius: 4px;
+      border-radius: 3px;
     }
 
     .devices-grid::-webkit-scrollbar-thumb {
       background: var(--accent);
-      border-radius: 4px;
+      border-radius: 3px;
     }
 
     .device-card {
       background: var(--bg-card);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 1rem;
       border: 1px solid var(--border);
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
 
     .device-card:hover {
       border-color: var(--accent);
-      box-shadow: 0 0 20px var(--accent-glow);
+      transform: scale(1.02);
     }
 
     .device-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
     }
 
     .device-sn {
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
+      color: var(--text-primary);
     }
 
     .device-status {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      animation: pulse 2s infinite;
     }
 
     .device-status.online {
       background: var(--online);
-      box-shadow: 0 0 10px var(--online);
+      box-shadow: 0 0 8px var(--online);
+      animation: pulse 2s infinite;
     }
 
     .device-status.offline {
       background: var(--offline);
-      box-shadow: 0 0 10px var(--offline);
-      animation: none;
     }
 
     @keyframes pulse {
@@ -315,24 +442,25 @@
 
     .device-power {
       color: var(--accent);
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 700;
     }
 
     .device-time {
-      color: var(--text-secondary);
-      font-size: 0.75rem;
-      margin-top: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-top: 0.25rem;
     }
 
+    /* Loading */
     .loading-spinner {
       display: inline-block;
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
       border: 2px solid transparent;
       border-top-color: currentColor;
       border-radius: 50%;
-      animation: spin 1s linear infinite;
+      animation: spin 0.8s linear infinite;
       margin-right: 0.5rem;
     }
 
@@ -346,44 +474,62 @@
       text-align: center;
       padding: 3rem;
       color: var(--text-secondary);
+      grid-column: 1 / -1;
     }
 
     .empty-state svg {
-      width: 80px;
-      height: 80px;
+      width: 60px;
+      height: 60px;
       margin-bottom: 1rem;
-      opacity: 0.5;
+      opacity: 0.4;
+      color: var(--accent);
     }
 
+    /* Error */
     .error-message {
-      background: rgba(255, 85, 102, 0.2);
+      background: rgba(239, 68, 68, 0.1);
       border: 1px solid var(--offline);
-      border-radius: 12px;
-      padding: 1rem;
+      border-radius: 8px;
+      padding: 0.875rem 1rem;
       margin-bottom: 1rem;
-      color: var(--offline);
+      color: #fca5a5;
+      font-size: 0.875rem;
       display: none;
     }
 
     .error-message.active {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Responsive */
     @media (max-width: 768px) {
-      body {
+      .container {
         padding: 1rem;
       }
 
-      h1 {
-        font-size: 1.75rem;
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
       }
 
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .devices-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .header-title {
+        text-align: center;
       }
 
       .api-config {
@@ -393,6 +539,14 @@
       .api-config input {
         min-width: 100%;
       }
+
+      .controls {
+        flex-wrap: wrap;
+      }
+
+      .brand-name {
+        font-size: 1.5rem;
+      }
     }
   </style>
 </head>
@@ -400,22 +554,36 @@
 <body>
   <div class="container">
     <header>
-      <h1>⚡ EnergyGrid Dashboard</h1>
-      <p class="subtitle">Real-time Solar Inverter Monitoring</p>
+      <div class="logo-section">
+        <img src="logo.jpg" alt="Arkahub" class="logo" onerror="this.style.display='none'">
+        <div class="brand">
+          <span class="brand-name">ARKAHUB</span>
+          <span class="brand-tagline">Solar. Simplified.</span>
+        </div>
+      </div>
+      <div class="header-title">
+        <h1>EnergyGrid Dashboard</h1>
+        <p>Real-time Solar Inverter Monitoring</p>
+      </div>
     </header>
 
     <div class="api-config">
-      <label>API URL:</label>
-      <input type="text" id="apiUrl" value="https://arkahub-energygrid.onrender.com"
-        placeholder="Enter your Render API URL">
-      <button class="btn-secondary" onclick="testConnection()">Test Connection</button>
+      <label>API Server:</label>
+      <input type="text" id="apiUrl" value="https://arkahub-energygrid.onrender.com" placeholder="Enter your API URL">
+      <button class="btn-secondary btn-sm" onclick="testConnection()">Test Connection</button>
     </div>
 
-    <div class="error-message" id="errorMessage"></div>
+    <div class="error-message" id="errorMessage">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span id="errorText"></span>
+    </div>
 
     <div class="controls">
       <button class="btn-primary" id="runAggregation" onclick="runAggregation()">
-        🚀 Run Aggregation
+        ⚡ Run Aggregation
       </button>
       <button class="btn-secondary" onclick="loadDemoData()">
         📊 Load Demo Data
@@ -423,7 +591,10 @@
     </div>
 
     <div class="progress-container" id="progressContainer">
-      <div id="progressText">Starting aggregation...</div>
+      <div class="progress-text">
+        <span id="progressText">Starting aggregation...</span>
+        <span id="progressPercent">0%</span>
+      </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
@@ -432,27 +603,27 @@
     <div class="stats-grid" id="statsGrid">
       <div class="stat-card">
         <div class="stat-label">Total Devices</div>
-        <div class="stat-value" id="totalDevices">-</div>
+        <div class="stat-value" id="totalDevices">—</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Online</div>
-        <div class="stat-value online" id="onlineDevices">-</div>
+        <div class="stat-value online" id="onlineDevices">—</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Offline</div>
-        <div class="stat-value offline" id="offlineDevices">-</div>
+        <div class="stat-value offline" id="offlineDevices">—</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Total Power</div>
-        <div class="stat-value power" id="totalPower">-</div>
+        <div class="stat-value power" id="totalPower">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Avg Power/Device</div>
-        <div class="stat-value" id="avgPower">-</div>
+        <div class="stat-label">Avg Power</div>
+        <div class="stat-value" id="avgPower">—</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Execution Time</div>
-        <div class="stat-value" id="execTime">-</div>
+        <div class="stat-label">Exec Time</div>
+        <div class="stat-value" id="execTime">—</div>
       </div>
     </div>
 
@@ -470,10 +641,14 @@
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
-          <p>No data yet. Run aggregation or load demo data.</p>
+          <p>No data yet. Run aggregation or load demo data to begin.</p>
         </div>
       </div>
     </div>
+
+    <footer>
+      Powered by <a href="https://arkahub.com" target="_blank">Arkahub</a> — Solar. Simplified.
+    </footer>
   </div>
 
   <script>
@@ -482,13 +657,13 @@
     const API_ENDPOINT = '/device/real/query';
     const MAX_BATCH_SIZE = 10;
     const TOTAL_DEVICES = 500;
-    const REQUEST_DELAY_MS = 1050; // Slightly over 1s to be safe
+    const REQUEST_DELAY_MS = 1050;
 
     let allDevices = [];
     let currentFilter = 'all';
     let isRunning = false;
 
-    // MD5 implementation for browser
+    // MD5 implementation
     function md5(string) {
       function rotateLeft(lValue, iShiftBits) {
         return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits));
@@ -607,7 +782,7 @@
 
     function showError(message) {
       const errorEl = document.getElementById('errorMessage');
-      errorEl.textContent = '❌ ' + message;
+      document.getElementById('errorText').textContent = message;
       errorEl.classList.add('active');
     }
 
@@ -639,7 +814,7 @@
           showError(`API returned ${response.status}: ${data.error || 'Unknown error'}`);
         }
       } catch (error) {
-        showError(`Connection failed: ${error.message}. Make sure the API URL is correct and CORS is enabled.`);
+        showError(`Connection failed: ${error.message}`);
       }
     }
 
@@ -678,6 +853,7 @@
       const progressContainer = document.getElementById('progressContainer');
       const progressFill = document.getElementById('progressFill');
       const progressText = document.getElementById('progressText');
+      const progressPercent = document.getElementById('progressPercent');
 
       isRunning = true;
       btn.disabled = true;
@@ -685,13 +861,11 @@
       progressContainer.classList.add('active');
       progressFill.style.width = '0%';
 
-      // Generate serial numbers
       const serialNumbers = [];
       for (let i = 0; i < TOTAL_DEVICES; i++) {
         serialNumbers.push(`SN-${String(i).padStart(3, '0')}`);
       }
 
-      // Create batches
       const batches = [];
       for (let i = 0; i < serialNumbers.length; i += MAX_BATCH_SIZE) {
         batches.push(serialNumbers.slice(i, i + MAX_BATCH_SIZE));
@@ -708,7 +882,8 @@
       for (let i = 0; i < batches.length; i++) {
         const progress = Math.round(((i + 1) / batches.length) * 100);
         progressFill.style.width = progress + '%';
-        progressText.textContent = `Processing batch ${i + 1}/${batches.length} (${progress}%)`;
+        progressText.textContent = `Batch ${i + 1}/${batches.length}`;
+        progressPercent.textContent = progress + '%';
 
         try {
           const response = await fetchBatch(batches[i]);
@@ -729,14 +904,13 @@
           failedBatches++;
 
           if (error.message.includes('429')) {
-            progressText.textContent = `Rate limited, waiting... (batch ${i + 1})`;
+            progressText.textContent = `Rate limited, retrying...`;
             await sleep(2000);
-            i--; // Retry this batch
+            i--;
             continue;
           }
         }
 
-        // Rate limit
         if (i < batches.length - 1) {
           await sleep(REQUEST_DELAY_MS);
         }
@@ -746,6 +920,7 @@
 
       progressText.textContent = 'Complete!';
       progressFill.style.width = '100%';
+      progressPercent.textContent = '100%';
 
       setTimeout(() => {
         progressContainer.classList.remove('active');
@@ -766,7 +941,7 @@
       });
 
       btn.disabled = false;
-      btn.innerHTML = '🚀 Run Aggregation';
+      btn.innerHTML = '⚡ Run Aggregation';
       isRunning = false;
     }
 
@@ -814,12 +989,12 @@
       const summary = data.summary;
       allDevices = data.devices || [];
 
-      document.getElementById('totalDevices').textContent = summary.totalDevicesFetched || '-';
-      document.getElementById('onlineDevices').textContent = summary.onlineDevices || '-';
-      document.getElementById('offlineDevices').textContent = summary.offlineDevices || '-';
-      document.getElementById('totalPower').textContent = summary.totalPowerOutput || '-';
-      document.getElementById('avgPower').textContent = summary.averagePowerPerDevice || '-';
-      document.getElementById('execTime').textContent = summary.executionTimeSeconds ? summary.executionTimeSeconds + 's' : '-';
+      document.getElementById('totalDevices').textContent = summary.totalDevicesFetched || '—';
+      document.getElementById('onlineDevices').textContent = summary.onlineDevices || '—';
+      document.getElementById('offlineDevices').textContent = summary.offlineDevices || '—';
+      document.getElementById('totalPower').textContent = summary.totalPowerOutput || '—';
+      document.getElementById('avgPower').textContent = summary.averagePowerPerDevice || '—';
+      document.getElementById('execTime').textContent = summary.executionTimeSeconds ? summary.executionTimeSeconds + 's' : '—';
 
       renderDevices();
     }
