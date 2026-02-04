@@ -1,0 +1,11 @@
+{
+    "name": "energygrid-client",
+    "version": "1.0.0",
+    "description": "Client for fetching data from EnergyGrid Mock API",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dashboard": "node dashboard-server.js"
+    },
+    "dependencies": {}
+}

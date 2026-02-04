@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ EnergyGrid Dashboard</title>
+  <style>
+    :root {
+      --bg-primary: #0f0f23;
+      --bg-secondary: #1a1a35;
+      --bg-card: #252545;
+      --accent: #00d4aa;
+      --accent-glow: rgba(0, 212, 170, 0.3);
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0c0;
+      --online: #00ff88;
+      --offline: #ff5566;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #00a8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    button {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #00a8ff);
+      color: #000;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px var(--accent-glow);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-value.online { color: var(--online); }
+    .stat-value.offline { color: var(--offline); }
+    .stat-value.power { color: var(--accent); }
+
+    .progress-container {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .progress-container.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: var(--bg-card);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #00a8ff);
+      border-radius: 6px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .devices-section {
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .devices-grid::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .devices-grid::-webkit-scrollbar-track {
+      background: var(--bg-card);
+      border-radius: 4px;
+    }
+
+    .devices-grid::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .device-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .device-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .device-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .device-sn {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .device-status {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .device-status.online {
+      background: var(--online);
+      box-shadow: 0 0 10px var(--online);
+    }
+
+    .device-status.offline {
+      background: var(--offline);
+      box-shadow: 0 0 10px var(--offline);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .device-power {
+      color: var(--accent);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .device-time {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 0.5rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 1rem; }
+      h1 { font-size: 1.75rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .devices-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ EnergyGrid Dashboard</h1>
+      <p class="subtitle">Real-time Solar Inverter Monitoring</p>
+    </header>
+
+    <div class="controls">
+      <button class="btn-primary" id="runAggregation" onclick="runAggregation()">
+        🚀 Run Aggregation
+      </button>
+      <button class="btn-secondary" onclick="loadReport()">
+        📊 Load Last Report
+      </button>
+    </div>
+
+    <div class="progress-container" id="progressContainer">
+      <div id="progressText">Starting aggregation...</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Total Devices</div>
+        <div class="stat-value" id="totalDevices">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Online</div>
+        <div class="stat-value online" id="onlineDevices">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Offline</div>
+        <div class="stat-value offline" id="offlineDevices">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Power</div>
+        <div class="stat-value power" id="totalPower">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Power/Device</div>
+        <div class="stat-value" id="avgPower">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Execution Time</div>
+        <div class="stat-value" id="execTime">-</div>
+      </div>
+    </div>
+
+    <div class="devices-section">
+      <div class="section-header">
+        <h2 class="section-title">Device Status</h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="filterDevices('all')">All</button>
+          <button class="filter-btn" onclick="filterDevices('online')">Online</button>
+          <button class="filter-btn" onclick="filterDevices('offline')">Offline</button>
+        </div>
+      </div>
+      <div class="devices-grid" id="devicesGrid">
+        <div class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <p>No data yet. Run aggregation to fetch device data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allDevices = [];
+    let currentFilter = 'all';
+
+    async function runAggregation() {
+      const btn = document.getElementById('runAggregation');
+      const progressContainer = document.getElementById('progressContainer');
+      const progressFill = document.getElementById('progressFill');
+      const progressText = document.getElementById('progressText');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Running...';
+      progressContainer.classList.add('active');
+      
+      // Simulate progress (actual progress would need WebSocket)
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += 2;
+        if (progress > 95) progress = 95;
+        progressFill.style.width = progress + '%';
+        progressText.textContent = `Fetching devices... ${progress}%`;
+      }, 1000);
+
+      try {
+        const response = await fetch('/api/aggregate', { method: 'POST' });
+        const data = await response.json();
+        
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        progressText.textContent = 'Complete!';
+        
+        setTimeout(() => {
+          progressContainer.classList.remove('active');
+          displayReport(data);
+        }, 500);
+        
+      } catch (error) {
+        clearInterval(progressInterval);
+        progressText.textContent = 'Error: ' + error.message;
+        alert('Failed to run aggregation. Make sure the mock server is running on port 3000.');
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '🚀 Run Aggregation';
+    }
+
+    async function loadReport() {
+      try {
+        const response = await fetch('/api/report');
+        if (!response.ok) {
+          throw new Error('No report found');
+        }
+        const data = await response.json();
+        displayReport(data);
+      } catch (error) {
+        alert('Could not load report. ' + error.message);
+      }
+    }
+
+    function displayReport(data) {
+      if (data.error) {
+        alert('Error: ' + data.error);
+        return;
+      }
+
+      const summary = data.summary;
+      allDevices = data.devices || [];
+
+      // Update stats
+      document.getElementById('totalDevices').textContent = summary.totalDevicesFetched || '-';
+      document.getElementById('onlineDevices').textContent = summary.onlineDevices || '-';
+      document.getElementById('offlineDevices').textContent = summary.offlineDevices || '-';
+      document.getElementById('totalPower').textContent = summary.totalPowerOutput || '-';
+      document.getElementById('avgPower').textContent = summary.averagePowerPerDevice || '-';
+      document.getElementById('execTime').textContent = summary.executionTimeSeconds ? summary.executionTimeSeconds + 's' : '-';
+
+      // Render devices
+      renderDevices();
+    }
+
+    function filterDevices(filter) {
+      currentFilter = filter;
+      
+      // Update button states
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.toLowerCase().includes(filter)) {
+          btn.classList.add('active');
+        }
+      });
+
+      renderDevices();
+    }
+
+    function renderDevices() {
+      const grid = document.getElementById('devicesGrid');
+      
+      let filtered = allDevices;
+      if (currentFilter === 'online') {
+        filtered = allDevices.filter(d => d.status === 'Online');
+      } else if (currentFilter === 'offline') {
+        filtered = allDevices.filter(d => d.status === 'Offline');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p>No devices found for this filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(device => `
+        <div class="device-card">
+          <div class="device-header">
+            <span class="device-sn">${device.sn}</span>
+            <div class="device-status ${device.status.toLowerCase()}"></div>
+          </div>
+          <div class="device-power">${device.power}</div>
+          <div class="device-time">${new Date(device.last_updated).toLocaleTimeString()}</div>
+        </div>
+      `).join('');
+    }
+
+    // Load existing report on page load
+    loadReport();
+  </script>
+</body>
+</html>
